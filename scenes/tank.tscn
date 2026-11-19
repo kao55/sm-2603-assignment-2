@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bc5yh7vxxs7k0"]
+
+[ext_resource type="Script" uid="uid://d1joo4i16e5dh" path="res://scripts/tank.gd" id="1_qrxud"]
+[ext_resource type="Texture2D" uid="uid://4xnt8se6lmbc" path="res://assets/icon.svg" id="2_c4xvs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vbf0h"]
+size = Vector2(63, 64)
+
+[node name="tank" type="Area2D" unique_id=649498255]
+script = ExtResource("1_qrxud")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1575076004]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_c4xvs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=361095031]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_vbf0h")
