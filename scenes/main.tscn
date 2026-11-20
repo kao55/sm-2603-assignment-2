@@ -35,9 +35,3 @@ laser_scene = ExtResource("7_o6xl0")
 
 [node name="Wall" parent="." unique_id=944378724 instance=ExtResource("8_85g3d")]
 position = Vector2(357, 587)
-
-[node name="Wall2" parent="." unique_id=503527103 instance=ExtResource("8_85g3d")]
-position = Vector2(827, 381)
-
-[node name="Wall3" parent="." unique_id=1742627449 instance=ExtResource("8_85g3d")]
-position = Vector2(354, 251)
