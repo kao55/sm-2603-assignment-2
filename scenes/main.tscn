@@ -1,8 +1,19 @@
 [gd_scene format=3 uid="uid://cxgdatu3tydq0"]
 
+[ext_resource type="Script" uid="uid://bc1y1t24mngtf" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://bc5yh7vxxs7k0" path="res://scenes/tank.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://difblkpsxtixl" path="res://scripts/muzzle.gd" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://br88qks6gnx47" path="res://scenes/laser.tscn" id="3_jyhfs"]
 
-[node name="main" type="Node2D" unique_id=964737053]
+[node name="Main" type="Node2D" unique_id=964737053]
+script = ExtResource("1_jyhfs")
 
-[node name="tank" parent="." unique_id=649498255 instance=ExtResource("1_o5qli")]
-position = Vector2(568, 568)
+[node name="Tank" parent="." unique_id=649498255 instance=ExtResource("1_o5qli")]
+position = Vector2(246, 568)
+
+[node name="Muzzle" type="Node2D" parent="Tank" unique_id=209335707]
+position = Vector2(0, 1)
+script = ExtResource("2_sugp2")
+laser_scene = ExtResource("3_jyhfs")
+
+[node name="MuzzleTimer" type="Timer" parent="Tank/Muzzle" unique_id=196605883]
