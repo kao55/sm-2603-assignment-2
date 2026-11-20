@@ -15,3 +15,10 @@ func _process(delta: float) -> void:
 		position.y += delta * speed
 	elif laser_direction == 4:
 		position.x -= delta * speed	
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.name == "tank2":
+		Global.hp_2 -= 1
+		queue_free()
+	if body is StaticBody2D:
+		queue_free()

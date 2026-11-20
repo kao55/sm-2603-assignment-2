@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://gp8wripwum55"]
+
+[ext_resource type="Script" uid="uid://btf5calap5ypj" path="res://scripts/wall.gd" id="1_wykyb"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_gbb06"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gbb06"]
+size = Vector2(358, 36)
+
+[node name="Wall" type="StaticBody2D" unique_id=503527103]
+collision_layer = 5
+script = ExtResource("1_wykyb")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=180801631]
+scale = Vector2(358.25, 35.75003)
+mesh = SubResource("QuadMesh_gbb06")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1162293289]
+shape = SubResource("RectangleShape2D_gbb06")

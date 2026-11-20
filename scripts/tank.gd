@@ -1,4 +1,4 @@
-extends Area2D
+extends CharacterBody2D
 @export var speed = 200
 
 var screen_size
@@ -8,7 +8,7 @@ var y_direction = Vector2.ZERO
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var inputX = Input.get_axis("left_1", "right_1")
 	var inputY = Input.get_axis("up_1", "down_1")
 	if inputY == 0:
@@ -38,7 +38,4 @@ func _process(delta: float) -> void:
 		position.y += delta * speed * y_direction.y
 		position = position.clamp(Vector2.ZERO, screen_size)
 
-func _on_area_entered(area: Area2D) -> void:
-	if area.get_collision_layer_value(2):
-		Global.hp_1 -= 1
-		area.queue_free()
+	move_and_slide()

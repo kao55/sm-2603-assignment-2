@@ -7,13 +7,13 @@ func _input(event):
 	if Input.is_action_just_pressed("shoot_1") && can_shoot:
 		var laser = laser_scene.instantiate()
 		if Global.tank_direction_1 == 1:
-			laser.global_position = get_parent().global_position + Vector2(0, -60)
+			laser.global_position = get_parent().global_position + Vector2(0, -20)
 		elif Global.tank_direction_1 == 2:
-			laser.global_position = get_parent().global_position + Vector2(60, 0)
+			laser.global_position = get_parent().global_position + Vector2(20, 0)
 		elif Global.tank_direction_1 == 3:
-			laser.global_position = get_parent().global_position + Vector2(0, 60)
+			laser.global_position = get_parent().global_position + Vector2(0, 20)
 		elif Global.tank_direction_1 == 4:
-			laser.global_position = get_parent().global_position + Vector2(-60, 0)	
+			laser.global_position = get_parent().global_position + Vector2(-20, 0)	
 		get_tree().root.get_node("Main").add_child(laser)
 		can_shoot = false
 		laser.tree_exited.connect(on_laser_destroyed)
