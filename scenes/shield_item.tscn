@@ -13,7 +13,8 @@ script = ExtResource("1_ytgqj")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=329077711]
-scale = Vector2(0.4, 0.4)
+texture_filter = 1
+scale = Vector2(2, 2)
 texture = ExtResource("2_ytgqj")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1234884016]

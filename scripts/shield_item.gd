@@ -13,12 +13,9 @@ func _on_body_entered(body: Node2D) -> void:
 	if test:
 		respawn()
 	else:
-		if body is CharacterBody2D:
+		if body is _tank and not is_queued_for_deletion():
 			queue_free()
-			if body.player_id == 1:
-				Global.shield_1 += 1
-			else:
-				Global.shield_2 += 1
+			Global.collect_item(body.player_id, 0)
 	
 func respawn() -> void:
 	var random_x = int(randf_range(490,1400))

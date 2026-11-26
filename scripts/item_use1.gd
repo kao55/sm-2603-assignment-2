@@ -1,11 +1,13 @@
 extends Node2D
 
+const EXPLOSION_EFFECT = preload("res://scenes/explosion_effect.tscn")
+const SPEED_EFFECT = preload("res://scenes/speed_effect.tscn")
+
+var speed_effect: AnimatedSprite2D
+
 @export var shield_scene: PackedScene
 @export var laser_scene: PackedScene
 
-var have_item1 = false
-var have_item2 = false
-var have_item3 = false
 var using_item1 = false
 var using_item2 = false
 var using_item3 = false
@@ -18,54 +20,50 @@ var offset4 := Vector2.ZERO
 func _ready() -> void:
 	pass
 
-func _process(delta: float) -> void:
-	if Global.shield_1 > 0:
-		have_item1 = true
-	if Global.speed_1 > 0:
-		have_item2 = true
-	if Global.explosion_1 > 0:
-		have_item3 = true
-
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("item1_1") and have_item1 and using_item1 == false:
+	var kind := Global.get_pressed_item(event, 1)
+	if kind == 0:
 		Global.shield_1 -= 1
 		using_item1 = true
-		if Global.shield_1 == 0:
-			have_item1 = false
 		var shield = shield_scene.instantiate()
 		get_parent().add_child(shield)
-		shield.global_position = get_parent().global_position
-		shield.rotation = get_parent().rotation
 		$shield_timer.start()
-	elif Input.is_action_just_pressed("item2_1") and have_item2 and using_item2 == false:
+	elif kind == 1:
 		Global.speed_1 -= 1
 		using_item2 = true
-		if Global.speed_1 == 0:
-			have_item2 = false
 		get_parent().speed += 100
+		speed_effect = SPEED_EFFECT.instantiate()
+		get_parent().add_child(speed_effect)
 		$speed_timer.start()
-	elif Input.is_action_just_pressed("item3_1") and have_item3 and using_item3 == false:
+	elif kind == 2:
 		Global.explosion_1 -= 1
 		using_item3 = true
-		if Global.explosion_1 == 0:
-			have_item3 = false
 		explosion()
 
 func _on_tank_1_child_exiting_tree(node: Node) -> void:
 	if node.name == "shield":
+		$shield_timer.stop()
 		using_item1 = false
-	elif node.name == "Laser":
-		using_item3 = false
 
 func _on_speed_timer_timeout() -> void:
 	$speed_timer.stop()
 	using_item2 = false
 	get_parent().speed -= 100
+	if is_instance_valid(speed_effect):
+		speed_effect.expire()
+		speed_effect = null
 
 func _on_shield_timer_timeout() -> void:
-	get_parent().remove_child(get_parent().get_node("shield"))
+	var shield = get_parent().get_node_or_null("shield")
+	if is_instance_valid(shield):
+		shield.expire()
 	
 func explosion():
+	var player := get_parent() as Node2D
+	var effect := EXPLOSION_EFFECT.instantiate() as AnimatedSprite2D
+	player.get_parent().add_child(effect)
+	effect.global_position = player.global_position
+
 	var laser1 = laser_scene.instantiate()
 	var laser2 = laser_scene.instantiate()
 	var laser3 = laser_scene.instantiate()
@@ -79,6 +77,7 @@ func explosion():
 	offset1 = Vector2(0, -20)
 	laser1.rotation_degrees = 0
 	laser1.laser_direction = 1
+	laser1.tree_exiting.connect(_on_explosion_projectile_exiting, CONNECT_ONE_SHOT)
 	get_parent().add_child(laser1)
 	laser1.global_position = get_parent().global_position + offset1
 	
@@ -99,3 +98,7 @@ func explosion():
 	laser4.laser_direction = 4
 	get_parent().add_child(laser4)
 	laser4.global_position = get_parent().global_position + offset4
+
+
+func _on_explosion_projectile_exiting() -> void:
+	using_item3 = false

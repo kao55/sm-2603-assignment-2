@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/speed_trail_sheet_48px.png" id="1_trail"]
+[ext_resource type="Script" path="res://scripts/speed_effect.gd" id="2_effect"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("1_trail")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("1_trail")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("1_trail")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("1_trail")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_trail"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_0")},
+{"duration": 1.0, "texture": SubResource("AtlasTexture_1")},
+{"duration": 1.0, "texture": SubResource("AtlasTexture_2")},
+{"duration": 1.0, "texture": SubResource("AtlasTexture_3")}],
+"loop": true,
+"name": &"trail",
+"speed": 10.0
+}]
+
+[node name="SpeedEffect" type="AnimatedSprite2D"]
+z_as_relative = false
+z_index = 4
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_trail")
+animation = &"trail"
+autoplay = "trail"
+script = ExtResource("2_effect")

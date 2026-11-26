@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://gm807m8e22eo"]
 
 [ext_resource type="Script" uid="uid://bny25i6ga8m8p" path="res://scripts/laser2.gd" id="1_rgvp7"]
-[ext_resource type="Texture2D" uid="uid://4xnt8se6lmbc" path="res://assets/icon.svg" id="2_tbb8l"]
+[ext_resource type="Texture2D" path="res://assets/frost_projectile.png" id="2_tbb8l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gbb06"]
 size = Vector2(32, 52)
@@ -13,7 +13,8 @@ script = ExtResource("1_rgvp7")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=560162284]
-scale = Vector2(0.26171875, 0.40234375)
+texture_filter = 1
+scale = Vector2(3, 3)
 texture = ExtResource("2_tbb8l")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=768338645]

@@ -42,3 +42,54 @@ func reset_game() -> void:
 	tanks.clear()
 	tank_directions.clear()
 	hp = { 1: 3, 2: 3 }
+	item_slots = {1: [-1, -1, -1], 2: [-1, -1, -1]}
+	for player_id in item_slots:
+		for item in ITEM_NAMES:
+			set("%s_%d" % [item, player_id], 0)
+
+const ITEM_NAMES := ["shield", "speed", "explosion"]
+var item_slots := {1: [-1, -1, -1], 2: [-1, -1, -1]}
+
+
+func get_item_count(player_id: int, kind: int) -> int:
+	return int(get("%s_%d" % [ITEM_NAMES[kind], player_id]))
+
+
+func is_item_active(player_id: int, kind: int) -> bool:
+	var tank := tanks.get(player_id) as Node
+	if not is_instance_valid(tank):
+		return false
+	var item_use := tank.get_node_or_null("item_use%d" % player_id)
+	return item_use != null and bool(item_use.get("using_item%d" % (kind + 1)))
+
+
+func get_item_slots(player_id: int) -> Array:
+	var slots: Array = item_slots[player_id]
+	var next_slot := 0
+	for kind: int in slots:
+		if kind >= 0 and (get_item_count(player_id, kind) > 0 or is_item_active(player_id, kind)):
+			slots[next_slot] = kind
+			next_slot += 1
+	for index in range(next_slot, slots.size()):
+		slots[index] = -1
+	return slots
+
+
+func collect_item(player_id: int, kind: int) -> void:
+	var slots := get_item_slots(player_id)
+	if not slots.has(kind):
+		var empty := slots.find(-1)
+		if empty == -1:
+			return
+		slots[empty] = kind
+	set("%s_%d" % [ITEM_NAMES[kind], player_id], get_item_count(player_id, kind) + 1)
+
+
+func get_pressed_item(event: InputEvent, player_id: int) -> int:
+	var slots := get_item_slots(player_id)
+	for index in range(slots.size()):
+		var kind: int = slots[index]
+		if kind >= 0 and event.is_action_pressed("item%d_%d" % [index + 1, player_id]):
+			if get_item_count(player_id, kind) > 0 and not is_item_active(player_id, kind):
+				return kind
+	return -1
