@@ -44,6 +44,7 @@ scale = Vector2(0.6, 0.6)
 [node name="Wall" type="Node" parent="." unique_id=481212882]
 
 [node name="Wall_left" parent="Wall" unique_id=944378724 instance=ExtResource("8_85g3d")]
+visible = false
 position = Vector2(455, 547)
 rotation = 1.5707964
 scale = Vector2(3, 1)
@@ -51,18 +52,21 @@ collision_layer = 8
 collision_mask = 3
 
 [node name="Wall_up" parent="Wall" unique_id=503527103 instance=ExtResource("8_85g3d")]
+visible = false
 position = Vector2(960, -18)
 scale = Vector2(3, 1)
 collision_layer = 8
 collision_mask = 3
 
 [node name="Wall_down" parent="Wall" unique_id=94857684 instance=ExtResource("8_85g3d")]
+visible = false
 position = Vector2(960, 1094)
 scale = Vector2(3, 1)
 collision_layer = 8
 collision_mask = 3
 
 [node name="Wall_right" parent="Wall" unique_id=385104118 instance=ExtResource("8_85g3d")]
+visible = false
 position = Vector2(1444, 545.00006)
 rotation = 1.5707964
 scale = Vector2(3, 1)
