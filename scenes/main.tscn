@@ -1,29 +1,32 @@
 [gd_scene format=3 uid="uid://cxgdatu3tydq0"]
 
 [ext_resource type="Script" uid="uid://bc1y1t24mngtf" path="res://scripts/main.gd" id="1_jyhfs"]
-[ext_resource type="Script" uid="uid://difblkpsxtixl" path="res://scripts/muzzle.gd" id="2_sugp2"]
+[ext_resource type="Script" uid="uid://difblkpsxtixl" path="res://scripts/muzzle_tank1.gd" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://br88qks6gnx47" path="res://scenes/laser.tscn" id="3_jyhfs"]
-[ext_resource type="Script" uid="uid://cvc8r0wv1regt" path="res://scripts/muzzle2.gd" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://cvc8r0wv1regt" path="res://scripts/muzzle_tank2.gd" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://gm807m8e22eo" path="res://scenes/laser_2.tscn" id="7_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://gp8wripwum55" path="res://scenes/wall.tscn" id="8_85g3d"]
 [ext_resource type="PackedScene" uid="uid://bbcwg6gmfojpc" path="res://scenes/tank.tscn" id="8_tipki"]
 [ext_resource type="Script" uid="uid://l0swbl8isqho" path="res://scripts/tank2.gd" id="9_85g3d"]
+[ext_resource type="PackedScene" uid="uid://b3lw6hchx51v2" path="res://scenes/map_1.tscn" id="9_choun"]
 
 [node name="Main" type="Node2D" unique_id=964737053]
 script = ExtResource("1_jyhfs")
 
-[node name="tank" parent="." unique_id=955100514 instance=ExtResource("8_tipki")]
-position = Vector2(274, 498)
+[node name="tank1" parent="." unique_id=955100514 instance=ExtResource("8_tipki")]
+z_index = 1
+position = Vector2(520, 513)
 
-[node name="Muzzle" type="Node2D" parent="tank" unique_id=137789466]
+[node name="Muzzle" type="Node2D" parent="tank1" unique_id=137789466]
 position = Vector2(0, 1)
 script = ExtResource("2_sugp2")
 laser_scene = ExtResource("3_jyhfs")
 
-[node name="MuzzleTimer" type="Timer" parent="tank/Muzzle" unique_id=178621675]
+[node name="MuzzleTimer" type="Timer" parent="tank1/Muzzle" unique_id=178621675]
 
 [node name="tank2" parent="." unique_id=828716665 instance=ExtResource("8_tipki")]
-position = Vector2(876, 233)
+z_index = 1
+position = Vector2(1382, 476)
 script = ExtResource("9_85g3d")
 
 [node name="Muzzle2" type="Node2D" parent="tank2" unique_id=1354967469]
@@ -33,5 +36,35 @@ laser_scene = ExtResource("7_o6xl0")
 
 [node name="MuzzleTimer" type="Timer" parent="tank2/Muzzle2" unique_id=990657531]
 
-[node name="Wall" parent="." unique_id=944378724 instance=ExtResource("8_85g3d")]
-position = Vector2(357, 587)
+[node name="map1" parent="." unique_id=1355766306 instance=ExtResource("9_choun")]
+z_index = 2
+position = Vector2(475, 80)
+scale = Vector2(0.6, 0.6)
+
+[node name="Wall" type="Node" parent="." unique_id=481212882]
+
+[node name="Wall_left" parent="Wall" unique_id=944378724 instance=ExtResource("8_85g3d")]
+position = Vector2(455, 547)
+rotation = 1.5707964
+scale = Vector2(3, 1)
+collision_layer = 8
+collision_mask = 3
+
+[node name="Wall_up" parent="Wall" unique_id=503527103 instance=ExtResource("8_85g3d")]
+position = Vector2(960, -18)
+scale = Vector2(3, 1)
+collision_layer = 8
+collision_mask = 3
+
+[node name="Wall_down" parent="Wall" unique_id=94857684 instance=ExtResource("8_85g3d")]
+position = Vector2(960, 1094)
+scale = Vector2(3, 1)
+collision_layer = 8
+collision_mask = 3
+
+[node name="Wall_right" parent="Wall" unique_id=385104118 instance=ExtResource("8_85g3d")]
+position = Vector2(1444, 545.00006)
+rotation = 1.5707964
+scale = Vector2(3, 1)
+collision_layer = 8
+collision_mask = 3

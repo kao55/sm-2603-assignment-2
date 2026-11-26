@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://sq2vigvo57mt"]
+
+[ext_resource type="Script" uid="uid://uy6qojdotesw" path="res://scripts/brick.gd" id="1_0w5h4"]
+[ext_resource type="Texture2D" uid="uid://bk8mix2opx54c" path="res://assets/2e1e66dbd19d9189a502358371df8bd7.jpg" id="1_5l4w1"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0w5h4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uxtu8"]
+size = Vector2(72, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1w8kt"]
+size = Vector2(74, 74)
+
+[node name="brick" type="StaticBody2D" unique_id=365992107]
+collision_layer = 4
+physics_material_override = SubResource("PhysicsMaterial_0w5h4")
+script = ExtResource("1_0w5h4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=86987048]
+scale = Vector2(0.060000073, 0.060000073)
+texture = ExtResource("1_5l4w1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1335714992]
+shape = SubResource("RectangleShape2D_uxtu8")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=287797253]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=308885374]
+shape = SubResource("RectangleShape2D_1w8kt")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

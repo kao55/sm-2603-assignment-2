@@ -1,41 +1,53 @@
+class_name _tank
 extends CharacterBody2D
-@export var speed = 200
 
-var screen_size
-var x_direction = Vector2.ZERO
-var y_direction = Vector2.ZERO
-
-func _ready() -> void:
-	screen_size = get_viewport_rect().size
+@export var speed: float = 200.0
+@export var player_id: int = 1 
 
 func _physics_process(delta: float) -> void:
-	var inputX = Input.get_axis("left_1", "right_1")
-	var inputY = Input.get_axis("up_1", "down_1")
-	if inputY == 0:
-		if inputX > 0:
-			x_direction = Vector2.RIGHT
-			rotation_degrees = 90
-			Global.tank_direction_1 = 2
-		elif inputX < 0:
-			x_direction = Vector2.LEFT
-			rotation_degrees = 270
-			Global.tank_direction_1 = 4
-		else:
-			x_direction = Vector2.ZERO
-		position.x += delta * speed * x_direction.x
-		position = position.clamp(Vector2.ZERO, screen_size)
-	if inputX == 0:
-		if inputY > 0:
-			y_direction = Vector2.DOWN
-			rotation_degrees = 180
-			Global.tank_direction_1 = 3
-		elif inputY < 0:
-			y_direction = Vector2.UP
-			rotation_degrees = 0
-			Global.tank_direction_1 = 1
-		else:
-			y_direction = Vector2.ZERO
-		position.y += delta * speed * y_direction.y
-		position = position.clamp(Vector2.ZERO, screen_size)
+	var suffix := "_1" if player_id == 1 else "_2"
+	var input_x := Input.get_axis("left" + suffix, "right" + suffix)
+	var input_y := Input.get_axis("up" + suffix, "down" + suffix)
 
+	var dir := Vector2.ZERO
+
+	if input_y == 0 and input_x != 0:
+		if input_x > 0:
+			dir = Vector2.RIGHT
+			rotation_degrees = 90
+			_set_global_direction(2)
+		elif input_x < 0:
+			dir = Vector2.LEFT
+			rotation_degrees = 270
+			_set_global_direction(4)
+	elif input_x == 0 and input_y != 0:
+		if input_y > 0:
+			dir = Vector2.DOWN
+			rotation_degrees = 180
+			_set_global_direction(3)
+		elif input_y < 0:
+			dir = Vector2.UP
+			rotation_degrees = 0
+			_set_global_direction(1)
+
+	velocity = dir * speed
 	move_and_slide()
+
+	var screen_size := get_viewport_rect().size
+	global_position = global_position.clamp(Vector2.ZERO, screen_size)
+
+func _set_global_direction(dir_code: int) -> void:
+	if player_id == 1:
+		Global.tank_direction_1 = dir_code
+	else:
+		Global.tank_direction_2 = dir_code
+
+func hit(damage: int = 1, attacker_id: int = 0) -> void:
+	if player_id == 1:
+		Global.hp_1 -= damage
+		if Global.hp_1 <= 0:
+			queue_free()
+	else:
+		Global.hp_2 -= damage
+		if Global.hp_2 <= 0:
+			queue_free()

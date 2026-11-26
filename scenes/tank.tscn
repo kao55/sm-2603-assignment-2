@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://bbcwg6gmfojpc"]
 
-[ext_resource type="Script" uid="uid://ncv3nj3osvs8" path="res://scripts/tank.gd" id="1_qrxud"]
+[ext_resource type="Script" uid="uid://ncv3nj3osvs8" path="res://scripts/tank1.gd" id="1_qrxud"]
 [ext_resource type="Texture2D" uid="uid://4xnt8se6lmbc" path="res://assets/icon.svg" id="2_c4xvs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gbb06"]
 size = Vector2(62, 62)
 
 [node name="tank" type="CharacterBody2D" unique_id=955100514]
-collision_mask = 7
+collision_mask = 15
 script = ExtResource("1_qrxud")
 metadata/_edit_group_ = true
 
