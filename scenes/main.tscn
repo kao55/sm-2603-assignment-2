@@ -3,12 +3,19 @@
 [ext_resource type="Script" uid="uid://bc1y1t24mngtf" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="Script" uid="uid://difblkpsxtixl" path="res://scripts/muzzle_tank1.gd" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://br88qks6gnx47" path="res://scenes/laser.tscn" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://dcgk8pw8nloef" path="res://scripts/item_use1.gd" id="5_ya4ey"]
 [ext_resource type="Script" uid="uid://cvc8r0wv1regt" path="res://scripts/muzzle_tank2.gd" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://gm807m8e22eo" path="res://scenes/laser_2.tscn" id="7_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://gp8wripwum55" path="res://scenes/wall.tscn" id="8_85g3d"]
 [ext_resource type="PackedScene" uid="uid://bbcwg6gmfojpc" path="res://scenes/tank.tscn" id="8_tipki"]
 [ext_resource type="Script" uid="uid://l0swbl8isqho" path="res://scripts/tank2.gd" id="9_85g3d"]
 [ext_resource type="PackedScene" uid="uid://b3lw6hchx51v2" path="res://scenes/map_1.tscn" id="9_choun"]
+[ext_resource type="PackedScene" uid="uid://cvj7rceiugw3s" path="res://scenes/shield.tscn" id="9_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://dpa4xlox0twvr" path="res://scenes/shield_item.tscn" id="10_choun"]
+[ext_resource type="Script" uid="uid://bdv2evn7n4g41" path="res://scripts/item_use2.gd" id="10_jbj1t"]
+[ext_resource type="Script" uid="uid://byww5p3b5n28f" path="res://scripts/item_dropper.gd" id="14_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://dq14owpmeps80" path="res://scenes/speed_item.tscn" id="14_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://c6o3apuslumvg" path="res://scenes/explosion_item.tscn" id="15_jkv2x"]
 
 [node name="Main" type="Node2D" unique_id=964737053]
 script = ExtResource("1_jyhfs")
@@ -24,6 +31,17 @@ laser_scene = ExtResource("3_jyhfs")
 
 [node name="MuzzleTimer" type="Timer" parent="tank1/Muzzle" unique_id=178621675]
 
+[node name="item_use1" type="Node2D" parent="tank1" unique_id=1593234507]
+script = ExtResource("5_ya4ey")
+shield_scene = ExtResource("9_ya4ey")
+laser_scene = ExtResource("3_jyhfs")
+
+[node name="shield_timer" type="Timer" parent="tank1/item_use1" unique_id=345090825]
+wait_time = 3.0
+
+[node name="speed_timer" type="Timer" parent="tank1/item_use1" unique_id=424845798]
+wait_time = 3.0
+
 [node name="tank2" parent="." unique_id=828716665 instance=ExtResource("8_tipki")]
 z_index = 1
 position = Vector2(1382, 476)
@@ -35,6 +53,17 @@ script = ExtResource("6_tefeu")
 laser_scene = ExtResource("7_o6xl0")
 
 [node name="MuzzleTimer" type="Timer" parent="tank2/Muzzle2" unique_id=990657531]
+
+[node name="item_use2" type="Node2D" parent="tank2" unique_id=442787845]
+script = ExtResource("10_jbj1t")
+shield_scene = ExtResource("9_ya4ey")
+laser_scene = ExtResource("3_jyhfs")
+
+[node name="shield_timer2" type="Timer" parent="tank2/item_use2" unique_id=240696414]
+wait_time = 3.0
+
+[node name="speed_timer2" type="Timer" parent="tank2/item_use2" unique_id=1899315111]
+wait_time = 3.0
 
 [node name="map1" parent="." unique_id=1355766306 instance=ExtResource("9_choun")]
 z_index = 2
@@ -72,3 +101,25 @@ rotation = 1.5707964
 scale = Vector2(3, 1)
 collision_layer = 8
 collision_mask = 3
+
+[node name="item_dropper" type="Node2D" parent="." unique_id=814745522]
+script = ExtResource("14_a8y0u")
+shield_item = ExtResource("10_choun")
+speed_item = ExtResource("14_jkv2x")
+explosion_item = ExtResource("15_jkv2x")
+
+[node name="item_timer" type="Timer" parent="item_dropper" unique_id=348773602]
+wait_time = 8.0
+autostart = true
+
+[node name="visibility_timer" type="Timer" parent="item_dropper" unique_id=1574211935]
+wait_time = 3.0
+
+[connection signal="child_exiting_tree" from="tank1" to="tank1/item_use1" method="_on_tank_1_child_exiting_tree"]
+[connection signal="timeout" from="tank1/item_use1/shield_timer" to="tank1/item_use1" method="_on_shield_timer_timeout"]
+[connection signal="timeout" from="tank1/item_use1/speed_timer" to="tank1/item_use1" method="_on_speed_timer_timeout"]
+[connection signal="child_exiting_tree" from="tank2" to="tank2/item_use2" method="_on_tank_2_child_exiting_tree"]
+[connection signal="timeout" from="tank2/item_use2/shield_timer2" to="tank2/item_use2" method="_on_shield_timer_2_timeout"]
+[connection signal="timeout" from="tank2/item_use2/speed_timer2" to="tank2/item_use2" method="_on_speed_timer_2_timeout"]
+[connection signal="timeout" from="item_dropper/item_timer" to="item_dropper" method="_on_item_timer_timeout"]
+[connection signal="timeout" from="item_dropper/visibility_timer" to="item_dropper" method="_on_visibility_timer_timeout"]

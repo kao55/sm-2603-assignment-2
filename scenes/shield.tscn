@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cvj7rceiugw3s"]
+
+[ext_resource type="Script" uid="uid://c6y4get6axdu0" path="res://scripts/shield.gd" id="1_ohv3a"]
+[ext_resource type="Texture2D" uid="uid://btvdgihjhdonp" path="res://assets/shield.png" id="2_e3gf5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gbb06"]
+radius = 49.0
+
+[node name="shield" type="Area2D" unique_id=2001053671]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_ohv3a")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1704363792]
+shape = SubResource("CircleShape2D_gbb06")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1867883651]
+scale = Vector2(0.27, 0.27)
+texture = ExtResource("2_e3gf5")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

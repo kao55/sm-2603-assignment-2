@@ -3,11 +3,15 @@ var hp_1 = 3
 var hp_2 = 3
 var tank_direction_1 = 0
 var tank_direction_2 = 0
+var shield_1 = 0
+var shield_2 = 0
+var speed_1 = 0
+var speed_2 = 0
+var explosion_1 = 0
+var explosion_2 = 0
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

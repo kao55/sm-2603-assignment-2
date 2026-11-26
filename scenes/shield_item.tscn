@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dpa4xlox0twvr"]
+
+[ext_resource type="Texture2D" uid="uid://bus8xpefvrmvr" path="res://assets/soap_bubbles_PNG73.png" id="1_ikeyx"]
+[ext_resource type="Script" uid="uid://ikcpvrb4346h" path="res://scripts/shield_item.gd" id="1_ytgqj"]
+[ext_resource type="Texture2D" uid="uid://1gkmmbsmi3xp" path="res://assets/shield up.png" id="2_ytgqj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gbb06"]
+radius = 31.0
+
+[node name="shield item" type="Area2D" unique_id=1948667051]
+collision_mask = 5
+script = ExtResource("1_ytgqj")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=329077711]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_ytgqj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1234884016]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_ikeyx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1792040657]
+shape = SubResource("CircleShape2D_gbb06")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -7,7 +7,7 @@
 size = Vector2(62, 62)
 
 [node name="tank" type="CharacterBody2D" unique_id=955100514]
-collision_mask = 15
+collision_mask = 7
 script = ExtResource("1_qrxud")
 metadata/_edit_group_ = true
 

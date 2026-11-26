@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c6o3apuslumvg"]
+
+[ext_resource type="Script" uid="uid://bb3pgr7dxnl3j" path="res://scripts/explosion_item.gd" id="1_h8dd1"]
+[ext_resource type="Texture2D" uid="uid://brsm0n15curyr" path="res://assets/explosion.png" id="1_r4u8k"]
+[ext_resource type="Texture2D" uid="uid://bus8xpefvrmvr" path="res://assets/soap_bubbles_PNG73.png" id="2_h8dd1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gbb06"]
+radius = 30.016663
+
+[node name="explosion_item" type="Area2D" unique_id=1681303205]
+collision_mask = 5
+script = ExtResource("1_h8dd1")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1064864325]
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("1_r4u8k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1594252812]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_h8dd1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=748669801]
+shape = SubResource("CircleShape2D_gbb06")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
