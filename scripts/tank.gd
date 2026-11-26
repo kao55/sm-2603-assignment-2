@@ -3,6 +3,20 @@ extends CharacterBody2D
 
 @export var speed: float = 200.0
 @export var player_id: int = 1 
+@export var hp: int = 3
+
+
+func _ready() -> void:
+	Global.tanks[player_id] = self
+	Global.hp[player_id] = hp
+
+func hit(damage: int = 1, attacker_id: int = 0) -> void:
+	hp = max(hp - damage, 0)
+	Global.hp[player_id] = hp
+	if hp <= 0:
+		Global.tanks.erase(player_id)
+		queue_free()
+
 
 func _physics_process(delta: float) -> void:
 	var suffix := "_1" if player_id == 1 else "_2"
@@ -37,17 +51,4 @@ func _physics_process(delta: float) -> void:
 	global_position = global_position.clamp(Vector2.ZERO, screen_size)
 
 func _set_global_direction(dir_code: int) -> void:
-	if player_id == 1:
-		Global.tank_direction_1 = dir_code
-	else:
-		Global.tank_direction_2 = dir_code
-
-func hit(damage: int = 1, attacker_id: int = 0) -> void:
-	if player_id == 1:
-		Global.hp_1 -= damage
-		if Global.hp_1 <= 0:
-			queue_free()
-	else:
-		Global.hp_2 -= damage
-		if Global.hp_2 <= 0:
-			queue_free()
+	Global.tank_directions[player_id] = dir_code

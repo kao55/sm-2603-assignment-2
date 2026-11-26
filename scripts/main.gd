@@ -1,14 +1,19 @@
 extends Node2D
 
-# Called when the node enters the scene tree for the first time.
+
+var is_game_over: bool = false
+
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if Global.hp_1 == 0 || Global.hp_2 == 0:
-		gameover()
-
-func gameover():
 	pass
+
+func _process(delta: float) -> void:
+	if is_game_over:
+		return
+
+	for player_id in Global.hp:
+		if Global.hp[player_id] <= 0:
+			gameover(player_id)
+			break
+
+func gameover(loser_id: int) -> void:
+	is_game_over = true

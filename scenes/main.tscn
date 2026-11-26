@@ -46,6 +46,7 @@ wait_time = 3.0
 z_index = 1
 position = Vector2(1382, 476)
 script = ExtResource("9_85g3d")
+player_id = 2
 
 [node name="Muzzle2" type="Node2D" parent="tank2" unique_id=1354967469]
 position = Vector2(0, 1)
