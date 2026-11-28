@@ -1,9 +1,16 @@
 class_name _tank
 extends CharacterBody2D
 
+const HIT_FLASH_COLOR := Color("#FF245E")
+const HIT_FLASH_DURATION := 0.22
+
 @export var speed: float = 200.0
 @export var player_id: int = 1 
 @export var hp: int = 3
+
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var original_color: Color = sprite.self_modulate
+var hit_flash: Tween
 
 
 func _ready() -> void:
@@ -11,11 +18,26 @@ func _ready() -> void:
 	Global.hp[player_id] = hp
 
 func hit(damage: int = 1, attacker_id: int = 0) -> void:
+	if Global.is_game_over:
+		return
+	var previous_hp := hp
 	hp = max(hp - damage, 0)
 	Global.hp[player_id] = hp
+	if hp < previous_hp:
+		_flash_on_hit()
 	if hp <= 0:
+		Global.gameover(player_id)
 		Global.tanks.erase(player_id)
 		queue_free()
+
+
+func _flash_on_hit() -> void:
+	if hit_flash:
+		hit_flash.kill()
+	sprite.self_modulate = HIT_FLASH_COLOR
+	hit_flash = create_tween()
+	hit_flash.tween_interval(HIT_FLASH_DURATION)
+	hit_flash.tween_callback(func() -> void: sprite.self_modulate = original_color)
 
 
 func _physics_process(delta: float) -> void:

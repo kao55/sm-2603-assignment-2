@@ -1,7 +1,12 @@
 extends Control
 
+@export var game_over_mode := false
+
 const TITLE := "SLIME ARENA"
 const GLYPHS := {
+	"G": [14, 17, 16, 23, 17, 17, 14],
+	"O": [14, 17, 17, 17, 17, 17, 14],
+	"V": [17, 17, 17, 17, 17, 10, 4],
 	"S": [31, 16, 16, 31, 1, 1, 31],
 	"L": [16, 16, 16, 16, 16, 16, 31],
 	"I": [31, 4, 4, 4, 4, 4, 31],
@@ -18,10 +23,20 @@ const GLYPHS := {
 
 
 func _ready() -> void:
-	$Center/Content/Title.texture = _make_title()
+	get_tree().paused = false
+	$Center/Content/Title.texture = _make_title("GAME OVER" if game_over_mode else TITLE)
+	if game_over_mode:
+		var portrait := AtlasTexture.new()
+		portrait.atlas = preload("res://assets/menu_slime_portraits.png")
+		portrait.region = Rect2(100 if Global.winner_id == 1 else 955, 75, 720, 760)
+		portrait.filter_clip = true
+		$Center/Content/WinnerPortrait.texture = portrait
+		$Center/Content/WinnerLabel.text = "PLAYER %d WINS!" % Global.winner_id
 	var font := SystemFont.new()
 	font.font_names = PackedStringArray(["Courier New", "monospace"])
 	font.font_weight = 700
+	if game_over_mode:
+		$Center/Content/WinnerLabel.add_theme_font_override("font", font)
 	for button in [start_button, quit_button]:
 		button.add_theme_font_override("font", font)
 		button.add_theme_font_size_override("font_size", 32)
@@ -42,16 +57,16 @@ func _start_game() -> void:
 		push_error("Unable to open the arena: %s" % error_string(error))
 
 
-func _make_title() -> ImageTexture:
-	var image := Image.create_empty(TITLE.length() * 6 + 2, 10, false, Image.FORMAT_RGBA8)
-	for index in range(TITLE.length()):
-		var glyph: Array = GLYPHS[TITLE[index]]
+func _make_title(title: String) -> ImageTexture:
+	var image := Image.create_empty(title.length() * 6 + 2, 10, false, Image.FORMAT_RGBA8)
+	for index in range(title.length()):
+		var glyph: Array = GLYPHS[title[index]]
 		for y in range(glyph.size()):
 			for x in range(5):
 				if int(glyph[y]) & (1 << (4 - x)):
 					image.set_pixel(index * 6 + x + 1, y + 1, Color("#6f3735"))
-	for index in range(TITLE.length()):
-		var glyph: Array = GLYPHS[TITLE[index]]
+	for index in range(title.length()):
+		var glyph: Array = GLYPHS[title[index]]
 		for y in range(glyph.size()):
 			for x in range(5):
 				if int(glyph[y]) & (1 << (4 - x)):

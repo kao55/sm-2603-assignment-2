@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/start_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/game_map.png" id="2_arena"]
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+script = ExtResource("1_menu")
+process_mode = 3
+game_over_mode = true
+
+[node name="Arena" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_arena")
+expand_mode = 1
+stretch_mode = 6
+self_modulate = Color(0.34, 0.36, 0.46, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="TextureRect" parent="Center/Content"]
+custom_minimum_size = Vector2(868, 98)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WinnerPortrait" type="TextureRect" parent="Center/Content"]
+custom_minimum_size = Vector2(320, 320)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WinnerLabel" type="Label" parent="Center/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.894, 0.659, 1)
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Row" type="HBoxContainer" parent="Center/Content"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 50
+
+[node name="Buttons" type="VBoxContainer" parent="Center/Content/Row"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 18
+
+[node name="StartGame" type="Button" parent="Center/Content/Row/Buttons"]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Restart"
+
+[node name="Quit" type="Button" parent="Center/Content/Row/Buttons"]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Quit"
+
