@@ -16,17 +16,14 @@
 [ext_resource type="Script" uid="uid://byww5p3b5n28f" path="res://scripts/item_dropper.gd" id="14_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://dq14owpmeps80" path="res://scenes/speed_item.tscn" id="14_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://c6o3apuslumvg" path="res://scenes/explosion_item.tscn" id="15_jkv2x"]
-
-[ext_resource type="Texture2D" path="res://assets/tank2.png" id="16_tank2"]
-
-[ext_resource type="Texture2D" path="res://assets/game_map.png" id="17_arena_background"]
-
+[ext_resource type="Texture2D" uid="uid://xg5220gk0vkg" path="res://assets/tank2.png" id="16_tank2"]
+[ext_resource type="Texture2D" uid="uid://crsa110j625eo" path="res://assets/game_map.png" id="17_arena_background"]
 [ext_resource type="PackedScene" path="res://scenes/item_hud.tscn" id="18_item_hud"]
 
 [node name="Main" type="Node2D" unique_id=964737053]
 script = ExtResource("1_jyhfs")
 
-[node name="Background" type="Sprite2D" parent="."]
+[node name="Background" type="Sprite2D" parent="." unique_id=1605491734]
 z_index = -1
 texture_filter = 1
 position = Vector2(960, 540)
@@ -35,6 +32,7 @@ texture = ExtResource("17_arena_background")
 [node name="tank1" parent="." unique_id=955100514 instance=ExtResource("8_tipki")]
 z_index = 1
 position = Vector2(520, 513)
+collision_mask = 15
 
 [node name="Muzzle" type="Node2D" parent="tank1" unique_id=137789466]
 position = Vector2(0, 1)
@@ -57,10 +55,11 @@ wait_time = 3.0
 [node name="tank2" parent="." unique_id=828716665 instance=ExtResource("8_tipki")]
 z_index = 1
 position = Vector2(1382, 476)
+collision_mask = 15
 script = ExtResource("9_85g3d")
 player_id = 2
 
-[node name="Sprite2D" parent="tank2" index="0"]
+[node name="Sprite2D" parent="tank2" index="0" unique_id=1863736020]
 texture = ExtResource("16_tank2")
 
 [node name="Muzzle2" type="Node2D" parent="tank2" unique_id=1354967469]
@@ -89,7 +88,6 @@ scale = Vector2(0.6, 0.6)
 [node name="Wall" type="Node" parent="." unique_id=481212882]
 
 [node name="Wall_left" parent="Wall" unique_id=944378724 instance=ExtResource("8_85g3d")]
-visible = false
 position = Vector2(455, 547)
 rotation = 1.5707964
 scale = Vector2(3, 1)
@@ -97,21 +95,18 @@ collision_layer = 8
 collision_mask = 3
 
 [node name="Wall_up" parent="Wall" unique_id=503527103 instance=ExtResource("8_85g3d")]
-visible = false
-position = Vector2(960, -18)
+position = Vector2(962, -9)
 scale = Vector2(3, 1)
 collision_layer = 8
 collision_mask = 3
 
 [node name="Wall_down" parent="Wall" unique_id=94857684 instance=ExtResource("8_85g3d")]
-visible = false
 position = Vector2(960, 1094)
 scale = Vector2(3, 1)
 collision_layer = 8
 collision_mask = 3
 
 [node name="Wall_right" parent="Wall" unique_id=385104118 instance=ExtResource("8_85g3d")]
-visible = false
 position = Vector2(1444, 545.00006)
 rotation = 1.5707964
 scale = Vector2(3, 1)
@@ -131,7 +126,7 @@ autostart = true
 [node name="visibility_timer" type="Timer" parent="item_dropper" unique_id=1574211935]
 wait_time = 3.0
 
-[node name="ItemHUD" parent="." instance=ExtResource("18_item_hud")]
+[node name="ItemHUD" parent="." unique_id=1741888357 instance=ExtResource("18_item_hud")]
 
 [connection signal="child_exiting_tree" from="tank1" to="tank1/item_use1" method="_on_tank_1_child_exiting_tree"]
 [connection signal="timeout" from="tank1/item_use1/shield_timer" to="tank1/item_use1" method="_on_shield_timer_timeout"]
