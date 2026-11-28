@@ -13,7 +13,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if test:
 		respawn()
 	else:
-		if body is _tank and not is_queued_for_deletion():
+		if body is Tank and not is_queued_for_deletion():
 			queue_free()
 			Global.collect_item(body.player_id, 1)
 	

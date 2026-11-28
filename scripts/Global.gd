@@ -22,6 +22,11 @@ var hp: Dictionary = {
 	2: 3
 }
 
+var scores: Dictionary = {
+	1: 0,
+	2: 0
+}
+
 var is_game_over: bool = false
 
 
@@ -43,6 +48,7 @@ func reset_game() -> void:
 	tank_directions.clear()
 	hp = { 1: 3, 2: 3 }
 	item_slots = {1: [-1, -1, -1], 2: [-1, -1, -1]}
+	scores = {1:0, 2:0}
 	for player_id in item_slots:
 		for item in ITEM_NAMES:
 			set("%s_%d" % [item, player_id], 0)

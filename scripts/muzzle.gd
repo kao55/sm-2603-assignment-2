@@ -1,4 +1,4 @@
-class_name _muzzle
+class_name Muzzle
 extends Node2D
 
 @export var laser_scene: PackedScene

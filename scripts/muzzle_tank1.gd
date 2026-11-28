@@ -1,4 +1,4 @@
-extends _muzzle
+extends Muzzle
 
 func _ready() -> void:
 	player_id = 1

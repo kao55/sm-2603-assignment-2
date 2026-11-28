@@ -1,4 +1,4 @@
-class_name _projectile
+class_name Projectile
 extends Area2D
 
 @export var speed: float = 500.0

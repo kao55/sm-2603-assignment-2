@@ -1,4 +1,4 @@
-extends _tank
+extends Tank
 
 func _ready() -> void:
 	player_id = 2

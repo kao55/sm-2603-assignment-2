@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d3s82lv0wl0bp"]
+
+[ext_resource type="Script" uid="uid://biqq6gtj2l5jb" path="res://scripts/scoreLabel.gd" id="1_ue6oa"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1w8kt"]
+font_size = 60
+
+[node name="GameUI" type="Control" unique_id=1058357224]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Score" type="Label" parent="." unique_id=648836464]
+layout_mode = 0
+offset_right = 694.0
+offset_bottom = 172.0
+text = "Score"
+label_settings = SubResource("LabelSettings_1w8kt")
+script = ExtResource("1_ue6oa")

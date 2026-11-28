@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://sq2vigvo57mt" path="res://scenes/brick.tscn" id="1_87ub3"]
 [ext_resource type="Texture2D" uid="uid://dxee3wqm6kck6" path="res://assets/pixil-frame-0.png" id="2_7xies"]
+[ext_resource type="Script" uid="uid://bnypdq7lfpoh8" path="res://scripts/bombsite.gd" id="3_lj2ar"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_87ub3"]
 
@@ -50,11 +51,13 @@ texture = ExtResource("2_7xies")
 5:1/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_4kxuq"]
+physics_layer_0/collision_layer = 16
 sources/0 = SubResource("TileSetAtlasSource_00lji")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 
 [node name="map1" type="Node2D" unique_id=1355766306]
+script = ExtResource("3_lj2ar")
 
 [node name="TileMap" type="TileMapLayer" parent="." unique_id=510642311]
 z_index = 1
@@ -65,10 +68,16 @@ tile_set = SubResource("TileSet_0w5h4")
 tile_map_data = PackedByteArray("AAAvAGAAAAABAAAAAAAvAGEAAAABAAEAAAAvAGIAAAABAAIAAAAvAGMAAAABAAMAAAAvAGQAAAABAAQAAAAwAGAAAAACAAAAAAAwAGEAAAACAAEAAAAwAGIAAAACAAIAAAAwAGMAAAACAAMAAAAwAGQAAAACAAQAAAAxAGAAAAADAAAAAAAxAGEAAAADAAEAAAAxAGIAAAADAAIAAAAxAGMAAAADAAMAAAAxAGQAAAADAAQAAAAyAGAAAAAEAAAAAAAyAGEAAAAEAAEAAAAyAGIAAAAEAAIAAAAyAGMAAAAEAAMAAAAyAGQAAAAEAAQAAAAzAGAAAAAFAAAAAAAzAGEAAAAFAAEAAAAzAGIAAAAFAAIAAAAzAGMAAAAFAAMAAAAzAGQAAAAFAAQAAAA=")
 tile_set = SubResource("TileSet_4kxuq")
 
-[node name="Area2D" type="Area2D" parent="TileMapLayer" unique_id=631666853]
+[node name="Bombsite" type="Area2D" parent="TileMapLayer" unique_id=631666853]
 position = Vector2(790, 1583)
 scale = Vector2(-6.6291313, -6.6291313)
 collision_layer = 16
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TileMapLayer/Area2D" unique_id=2115143527]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TileMapLayer/Bombsite" unique_id=2115143527]
 shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="ScoreTimer" type="Timer" parent="TileMapLayer/Bombsite" unique_id=670289911]
+wait_time = 5.0
+
+[connection signal="area_entered" from="TileMapLayer/Bombsite" to="TileMapLayer/Bombsite" method="_on_area_entered"]
+[connection signal="timeout" from="TileMapLayer/Bombsite/ScoreTimer" to="TileMapLayer/Bombsite" method="_on_score_timer_timeout"]

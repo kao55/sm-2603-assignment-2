@@ -1,14 +1,16 @@
-class_name _tank
+class_name Tank
 extends CharacterBody2D
 
 @export var speed: float = 200.0
 @export var player_id: int = 1 
 @export var hp: int = 3
+var score: int = 0
 
 
 func _ready() -> void:
 	Global.tanks[player_id] = self
 	Global.hp[player_id] = hp
+	Global.scores[player_id] = score
 
 func hit(damage: int = 1, attacker_id: int = 0) -> void:
 	hp = max(hp - damage, 0)
@@ -52,3 +54,9 @@ func _physics_process(delta: float) -> void:
 
 func _set_global_direction(dir_code: int) -> void:
 	Global.tank_directions[player_id] = dir_code
+	
+func updateScore(recevied_player_id: int, value: int) -> void:
+	score += value
+	Global.scores[recevied_player_id] = score
+	print_debug("Player " && str(recevied_player_id) && ": score updated")
+	
