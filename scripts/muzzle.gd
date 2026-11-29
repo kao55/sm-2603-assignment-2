@@ -3,6 +3,7 @@ extends Node2D
 
 @export var laser_scene: PackedScene
 @export var player_id: int = 1 
+@onready var shootSfx: AudioStream = preload("res://assets/audio/shoot1.mp3")
 
 var can_shoot: bool = true
 var pressKey: String = ""
@@ -44,6 +45,8 @@ func _input(event: InputEvent) -> void:
 
 		laser.global_position = get_parent().global_position + offset
 
+		Audio.sfxPlay(shootSfx)
+		
 		can_shoot = false
 		$MuzzleTimer.start()
 		await $MuzzleTimer.timeout

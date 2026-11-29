@@ -10,6 +10,8 @@ const HIT_FLASH_DURATION := 0.22
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var original_color: Color = sprite.self_modulate
+@onready var hitSfx: AudioStream = preload("res://assets/audio/hit.mp3")
+
 var hit_flash: Tween
 
 
@@ -24,6 +26,7 @@ func hit(damage: int = 1, attacker_id: int = 0) -> void:
 	hp = max(hp - damage, 0)
 	Global.hp[player_id] = hp
 	if hp < previous_hp:
+		Audio.sfxPlay(hitSfx)
 		_flash_on_hit()
 	if hp <= 0:
 		Global.gameover(player_id)

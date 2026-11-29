@@ -18,6 +18,7 @@ config/icon="res://assets/icon.svg"
 [autoload]
 
 Global="*uid://cvwvxa58gg4uf"
+Audio="*uid://bpfcn47fc36ny"
 
 [display]
 

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://beji3kwnobjg5"
+path="res://.godot/imported/Eric Skiff_Underclocked .mp3-4bbec8a55bac08a57c81c8a47ea5baa9.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/Eric Skiff_Underclocked .mp3"
+dest_files=["res://.godot/imported/Eric Skiff_Underclocked .mp3-4bbec8a55bac08a57c81c8a47ea5baa9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
