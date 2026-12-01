@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cv7wexflgjgjq"]
+
+[ext_resource type="Script" uid="uid://ksjer4auulyn" path="res://scripts/fire_effect.gd" id="1_hv3vr"]
+[ext_resource type="Texture2D" uid="uid://4xnt8se6lmbc" path="res://assets/icon.svg" id="2_3dfc4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(128, 128)
+
+[node name="FireEffect" type="Node2D" unique_id=884081678]
+z_index = 6
+scale = Vector2(0.6, 0.6)
+script = ExtResource("1_hv3vr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=11965038]
+modulate = Color(1, 0, 0, 1)
+texture = ExtResource("2_3dfc4")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=523834892]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=10373287]
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="Timer" type="Timer" parent="." unique_id=1964507056]
+wait_time = 3.0
+autostart = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

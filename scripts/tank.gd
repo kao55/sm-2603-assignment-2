@@ -15,11 +15,29 @@ func _ready() -> void:
 func hit(damage: int = 1, attacker_id: int = 0) -> void:
 	hp = max(hp - damage, 0)
 	Global.hp[player_id] = hp
+<<<<<<< Updated upstream
+=======
+	if hp < previous_hp:
+		_flash_on_hit()
+>>>>>>> Stashed changes
 	if hp <= 0:
 		Global.tanks.erase(player_id)
 		queue_free()
 
 
+<<<<<<< Updated upstream
+=======
+func _flash_on_hit() -> void:
+	if hit_flash:
+		hit_flash.kill()
+	sprite.self_modulate = HIT_FLASH_COLOR
+	hit_flash = create_tween()
+	hit_flash.tween_interval(HIT_FLASH_DURATION)
+	hit_flash.tween_callback(func() -> void: sprite.self_modulate = original_color)
+	Audio.sfxPlay(hitSfx)
+
+
+>>>>>>> Stashed changes
 func _physics_process(delta: float) -> void:
 	var suffix := "_1" if player_id == 1 else "_2"
 	var input_x := Input.get_axis("left" + suffix, "right" + suffix)

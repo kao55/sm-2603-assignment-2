@@ -41,6 +41,36 @@ func _process(delta: float) -> void:
 
 func gameover(loser_id: int) -> void:
 	is_game_over = true
+<<<<<<< Updated upstream
+=======
+	winner_id = 2 if loser_id == 1 else 1
+	get_tree().paused = true
+	var loser := tanks.get(loser_id) as Node2D
+	if is_instance_valid(loser):
+		_play_death.call_deferred(loser_id, loser.sprite.global_transform,
+			loser.original_color, loser.HIT_FLASH_COLOR, loser.HIT_FLASH_DURATION)
+	else:
+		_open_game_over.call_deferred()
+
+
+func _play_death(player_id: int, pose: Transform2D, tint: Color,
+		flash_color: Color, flash_duration: float) -> void:
+	var effect := SLIME_DEATH.new()
+	get_tree().current_scene.add_child(effect)
+	effect.global_transform = pose
+	effect.z_index = 10
+	effect.setup(player_id, tint, flash_color, flash_duration)
+	await effect.animation_finished
+	effect.queue_free()
+	_open_game_over()
+
+
+func _open_game_over() -> void:
+	var error := get_tree().change_scene_to_file("res://scenes/Game/game_over.tscn")
+	if error != OK:
+		get_tree().paused = false
+		push_error("Unable to open game over: %s" % error_string(error))
+>>>>>>> Stashed changes
 
 func reset_game() -> void:
 	is_game_over = false

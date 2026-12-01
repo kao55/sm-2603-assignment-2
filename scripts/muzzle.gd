@@ -7,6 +7,7 @@ extends Node2D
 var can_shoot: bool = true
 var pressKey: String = ""
 
+
 func _ready() -> void:
 	pass # 預留給子類別呼叫 super._ready()
 

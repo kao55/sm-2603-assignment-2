@@ -1,7 +1,7 @@
 extends Node2D
 
-const EXPLOSION_EFFECT = preload("res://scenes/explosion_effect.tscn")
-const SPEED_EFFECT = preload("res://scenes/speed_effect.tscn")
+const EXPLOSION_EFFECT = preload("res://scenes/Components/explosion_effect.tscn")
+const SPEED_EFFECT = preload("res://scenes/Components/speed_effect.tscn")
 
 var speed_effect: AnimatedSprite2D
 

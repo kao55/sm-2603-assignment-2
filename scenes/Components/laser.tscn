@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://br88qks6gnx47"]
 
 [ext_resource type="Script" uid="uid://bimp7h647q7bo" path="res://scripts/laser.gd" id="1_a7dhc"]
-[ext_resource type="Texture2D" path="res://assets/fire_projectile.png" id="1_xmihv"]
+[ext_resource type="Texture2D" uid="uid://omk0oovyfc4q" path="res://assets/fire_projectile.png" id="1_xmihv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gbb06"]
 size = Vector2(32, 52)

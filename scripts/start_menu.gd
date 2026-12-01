@@ -37,9 +37,10 @@ func _ready() -> void:
 
 
 func _start_game() -> void:
-	var error := get_tree().change_scene_to_file("res://scenes/main.tscn")
+	var error := get_tree().change_scene_to_file("res://scenes/Game/main.tscn")
 	if error != OK:
 		push_error("Unable to open the arena: %s" % error_string(error))
+	pass
 
 
 func _make_title() -> ImageTexture:
